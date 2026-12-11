@@ -1,0 +1,192 @@
+:root {
+  --navy: #1e2761;
+  --accent: #3d5afe;
+  --ice: #cadcfc;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #24272e;
+  --muted: #6b7280;
+  --danger: #c0392b;
+  --success: #1b8a5a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+.header h1 { margin: 0 0 0.25rem 0; font-size: 1.8rem; }
+.header p { margin: 0; color: var(--ice); font-size: 0.9rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.panel h2 {
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin: 1.25rem 0 0.75rem 0;
+}
+.panel h2:first-child { margin-top: 0; }
+.panel h3 { font-size: 1rem; color: var(--navy); margin: 1.25rem 0 0.5rem 0; }
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+button.primary { background: var(--navy); }
+button.danger { background: var(--danger); }
+button.undo-btn { background: var(--muted); margin-bottom: 0.5rem; }
+
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+  flex-wrap: wrap;
+}
+.inline-form input { flex: 1; min-width: 120px; }
+
+.stack-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.stack-form button { grid-column: 1 / -1; }
+
+input {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d7deef;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+input:focus { outline: 2px solid var(--accent); }
+
+.bus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.bus-card {
+  border: 1px solid #e5e9f2;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: #fafbfe;
+}
+.bus-card-top { display: flex; gap: 0.5rem; align-items: baseline; }
+.bus-id { color: var(--accent); font-weight: bold; font-size: 0.85rem; }
+.bus-name { font-weight: bold; }
+.bus-route { color: var(--text); margin: 0.25rem 0; font-size: 0.9rem; }
+.arrow { color: var(--muted); }
+.bus-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.seat-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 0.5rem; }
+.seat {
+  width: 24px; height: 24px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  color: white;
+}
+.seat.free { background: var(--success); }
+.seat.booked { background: var(--danger); }
+
+.bus-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.waitlist-badge {
+  background: #fff3cd;
+  color: #8a6d1d;
+  padding: 0.1rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+}
+
+.found-bus { margin-bottom: 0.75rem; }
+
+.passenger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.passenger-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #eee;
+  padding: 0.35rem 0;
+}
+.muted { color: var(--muted); }
+
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.9rem;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.toast-ok { background: var(--success); }
+.toast-err { background: var(--danger); }
